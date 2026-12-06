@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-crimson: #D7263D;
+  --color-crimson-dark: #B51D31;
+  --color-navy: #011936;
+  --color-navy-elevated: #082447;
+  --color-electric: #0197F6;
+  --color-electric-dark: #007AC9;
+  --color-cool-grey: #F2F5F8;
+  --color-steel-grey: #8794A5;
+  --color-soft-blue-grey: #DCE6EF;
+  --color-charcoal: #17212B;
+
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-charcoal);
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-electric);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Blueprint engineering grid utility */
+.blueprint-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(220, 230, 239, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(220, 230, 239, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.blueprint-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(1, 25, 54, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(1, 25, 54, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Crane boom diagonal hatch accent */
+.diagonal-engineering-lines {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(1, 151, 246, 0.14),
+    rgba(1, 151, 246, 0.14) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+}
+
+/* Subtle animated tracking beam along hero measurement rail */
+@keyframes liftTrackSlide {
+  0% {
+    transform: translateY(0%);
+  }
+  50% {
+    transform: translateY(280%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.animate-lift-track {
+  animation: liftTrackSlide 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-lift-track {
+    animation: none;
+  }
+}
